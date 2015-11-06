@@ -1,0 +1,79 @@
+# Overview
+
+This repository contains the port of Yocto Linux to Axxia.
+
+## Branches
+
+Some branches are duplicates of the branches with the same name from
+the Yocto Linux branch at git://git.yoctoproject.org/linux-yocto-4.1.
+Those branches are
+
+* master
+* standard/base
+* standard/preemp-rt
+* standard/axxia/base
+* standard/axxia/preempt-rt
+
+The following local development branches contain commits that have not
+yet been accepted by the Yocto project.
+
+* standard/axxia-dev/base
+* standard/axxia-dev/preempt-rt
+
+Note that the Yocto branch name for the Preempt-RT branch has changed
+from standard/preempt-rt/base to standard/preempt-rt.  This makes it
+impossible to keep our previous branch names.
+
+Occasionally, some of the branches get renamed or recreated to clean
+up the commit history.  This makes it impossible to update clones.
+When this happens, existing clones can no longer be used.  An attempt
+is made to communicate this, but because there is no connection
+between clones and the repository, it is not possible to be sure
+everyone gets notified.  If 'git pull' fails, try a fresh clone.
+
+The original branch is saved in case commit history etc. is needed.
+Here are the changes and the names of the saved branches.
+
+For releases through axxia_1.12/axxia_2.12/axxia_rt_1.12/axxia_rt_2.12, use
+
+    standard/axxia-dev/base_axxia_1.12
+    standard/axxia-dev/base-2.x_axxia_2.12
+    standard/axxia-dev/preempt-rt_axxia_rt_1.12
+    standard/axxia-dev/preempt-rt-2.x_axxia_rt_2.12
+
+For axxia_1.13/axxia_2.13/axxia_rt_1.13/axxia_rt_2.13, use
+
+    standard/axxia-dev/base_axxia_1.13
+    standard/axxia-dev/base-2.x_axxia_2.13
+    standard/axxia-dev/preempt-rt_axxia_rt_1.13
+    standard/axxia-dev/preempt-rt-2.x_axxia_rt_2.13
+
+After that, use
+
+      standard/axxia-dev/base
+      standard/axxia-dev/base-2.x
+      standard/axxia-dev/preempt-rt
+      standard/axxia-dev/preempt-rt-2.x
+
+## Versions
+
+The first number in the Axxia version number is the branch.  The 2.x
+branches implement a work-around for an issue in simulation.  The
+work-around is necessary to allow running multiple cores in
+simulation.  Use the standard/axxia-dev/base-2.x branch or the
+standard/preempt-rt/axxia-dev/base-2.x branch.  Version numbers (the
+last value) on the 2.x branch match version numbers on the primary, or
+1.x, branches.
+
+Yocto does not allow tags.  That being the case, here is how to git
+particular versions of the Yocto kernel (from the Yocto repository, or
+the Intel Github repositories on standard/axxia/base or
+standard/preempt-rt/axxia/base) using commit IDs.
+
+Note that not all tags get pushed to Yocto, so only some tagged
+versions are available.
+
+| Axxia Tag | Commit ID |
+| :-------- | :-------- |
+| axxi_1.1 | ? |
+| axxia_rt_1.1 | ? |

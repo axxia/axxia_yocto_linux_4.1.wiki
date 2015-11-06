@@ -1,0 +1,314 @@
+# Overview
+
+To begin using the Yocto Project build tools, you must first setup
+your work environment and verify that that you have the required host
+packages installed on the system you will be using for builds. This
+document describes the steps that are required to prepare your build
+host.
+
+# Instructions
+
+Check the
+[Reference Manual](http://www.yoctoproject.org/docs/current/ref-manual/ref-manual.html#required-packages-for-the-host-development-system)
+for the system you are using and verify you have the minimum required
+packages installed.  Note: You may also require packages: u-boot-tools
+(mkimage) and device-tree-compiler (dtc)
+
+1.  Create an empty build directory and verify that the partition has at least
+50Gb of free space. Next set an environment variable, YOCTO, to the full path.  
+    ```
+$ cd $HOME  
+$ df -h .  # verify output shows adequate space available  
+$ mkdir yocto  
+$ cd yocto  
+$ export YOCTO=$HOME/yocto # should also add this to your ~/.bashrc file.  
+    ```  
+
+2. Clone the Yocto Project build tools (Poky) environment.
+    ```
+$ cd $YOCTO
+$ git clone git://git.yoctoproject.org/poky.git
+$ cd poky
+$ git checkout jethro
+    ```  
+
+3. Clone the Axxia meta layer. This provides meta data for building
+images for the Axxia specific board types.
+    ```
+$ cd $YOCTO/poky
+$ git clone git://git.yoctoproject.org/meta-axxia.git
+$ cd meta-axxia
+$ git checkout jethro
+    ```
+
+4. The Open Embedded project provides many useful layers and packages such as
+networking. Download the Open Embedded Yocto Project hosted repository with the
+following.  
+    ```
+$ cd $YOCTO/poky
+$ git clone https://github.com/openembedded/meta-openembedded.git
+$ cd meta-openembedded
+$ git checkout master
+    ```  
+
+5. Create the build directory. The name is optional and will default to 'build',
+however it helps to choose a name to match the board type. For example, we will
+use axxia.  
+    ```
+$ cd $YOCTO
+$ source poky/oe-init-build-env axxia
+    ```  
+
+6. Edit the conf/bblayers.conf file  
+    ```
+   $ pwd (you should be at $YOCTO/axxia)
+   $ vi conf/bblayers.conf
+    ```  
+   Edit BBLAYERS variable as follows. Replace references to $YOCTO
+   below with the actual value you provided in step 1.
+    ```
+   BBLAYERS ?= " \
+            $YOCTO/poky/meta \
+            $YOCTO/poky/meta-yocto \
+            $YOCTO/poky/meta-yocto-bsp \
+            $YOCTO/poky/meta-openembedded/meta-oe \
+            $YOCTO/poky/meta-openembedded/meta-networking \
+            $YOCTO/poky/meta-openembedded/meta-python \
+            $YOCTO/poky/meta-axxia \
+            "
+    ```  
+
+7. Edit the conf/local.conf file  
+    ```
+    $ vi conf/local.conf
+    ```
+
+    7.1. Depending on your processor, set these two options that control how much
+    parallelism BitBake should use
+    ```
+    BB_NUMBER_THREADS = "12"  
+    PARALLEL_MAKE = "-j 12"
+    ```
+
+    7.2. Select a specific machine to target the build with.
+    Boards Supported by this layer (Please refer to the associate .conf for more information)  
+    * Axxia 3000 PPC Mobile & Enterprise Communication Processors family (Galveston and Elpaso)
+    ```
+    MACHINE = "axxiapowerpc"
+    ```
+    * Axxia 5500 ARM Mobile & Enterprise Communication Processors family (Amarillo)
+    ```
+    MACHINE = "axxiaarm"
+    ```
+    * Axxia 5600 ARM Mobile & Enterprise Communication Processors family (X9 and Lionfish)
+    ```
+    MACHINE = "axxiaarm64"
+    ```
+    **NOTE**: Machines are divided by architecture. By building Linux for axxiaarm 
+    machine (e.g.), you will build binaries for all available ARM targets. 
+
+    7.3. Select the root filesystem image compression type (can set multiple types):
+    ```
+    IMAGE_FSTYPES += "ext2"
+    IMAGE_FSTYPES += "tar.gz"
+    ```
+
+    7.4. Select the custom bootloader as preferred:
+    ```
+    PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+    ```
+
+    7.5. Select the KERNEL type:
+    * standard
+    ```
+    PREFERRED_PROVIDER_virtual/kernel = "linux-yocto"
+    ```
+    * preempt-rt
+    ```
+    PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
+    ```
+
+    7.6 Select the KERNEL version  
+    NOTE: **axxiapowerpc** is available only with linux 3.14  
+    **axxiaarm64** is available only with linux 4.1  
+    **axxiaarm** is available with both linux 4.1 and 3.14
+
+    * for 3.14, depending on `PREFERRED_PROVIDER_virtual/kernel`
+    ```
+    PREFERRED_VERSION_linux-yocto = "3.14%"
+    PREFERRED_VERSION_linux-yocto-rt = "3.14%"
+    ```
+    * for 4.1, depending on `PREFERRED_PROVIDER_virtual/kernel`
+    ```
+    PREFERRED_VERSION_linux-yocto = "4.1%"
+    PREFERRED_VERSION_linux-yocto-rt = "4.1%"
+    ```
+
+    7.7. Select the KERNEL repository to use. meta-axxia is able to build the kernel
+    from 2 sources: **github** or **yocto** kernel repositories depending on LSI_SRC
+    variable from local.conf:
+
+    * building the kernel from yocto (public) repositories
+    ```
+    LSI_SRC = "linux-yocto"
+    ```
+    Will build from Yocto (axxia) repos:  
+    3.14: http://git.yoctoproject.org/git/linux-yocto-3.14  
+    4.1:  http://git.yoctoproject.org/git/linux-yocto-4.1  
+
+    * building the kernel from github (requires authentication with public key)
+    ```
+    LSI_SRC = "lsi-tip"
+    ```
+    Will build kernel from GitHub private repos:  
+    3.14: [git@github.com:lsigithub/axxia_yocto_linux_3.14_private.git](https://github.com/lsigithub/axxia_yocto_linux_3.14_private)  
+    4.1: [git@github.com:lsigithub/axxia_yocto_linux_4.1_private.git](https://github.com/lsigithub/axxia_yocto_linux_4.1_private)
+
+    7.8 Customizing the Kernel .config file  
+    **NOTE**: This options are available only with `LSI_SRC = "linux-yocto"`.
+    When building from github, fixed defconfigs are used instead.
+
+    When building the kernel from the Yocto repositories, the final .config is built
+    using configuration fragments. Otherwise, a pre-built defconfig is used.
+    Besides the options specific to the standard and preempt-rt kernel, you are able
+    to add extra kernel fragments by setting the following options
+
+    * Power management scheme (axxiaarm only)  
+    
+    to keep the core low power when is shut down (default setting)
+    ```
+    POWER_MANAGEMENT = "low-power"
+    ```
+    to complete power down the core when is shut down
+    ```
+    POWER_MANAGEMENT = "full-power"
+    ```
+    to complete power down the core and L2 cache when is shut down    
+    ```
+    POWER_MANAGEMENT = "full-power-L2"
+    ```
+
+    * Big-endian or little-endian (axxiaarm only)  
+    
+    Little-endian is the default setting.
+    ```
+    BIG_ENDIAN = "no"
+    ```
+    Kernel will be built with CONFIG_CPU_BIG_ENDIAN enabled.
+    ```
+    BIG_ENDIAN = "yes"
+    ```
+
+    * Debug options (default "no")
+    ```    
+    DBG = "yes"
+    ```
+
+    * Regression testing (default "no")
+    ```    
+    TESTING = "yes"
+    ```
+
+    7.9. Other optional settings for saving disk space and build time:
+    ```   
+DL_DIR = "/<some-shared-location>/downloads"
+SSTATE_DIR = "/<some-shared-location>/sstate-cache"
+    ```
+
+
+## Example: append these lines to local.conf:
+```
+BB_NUMBER_THREADS = "4"
+PARALLEL_MAKE = "-j 4"
+MACHINE = "axxiaarm64"
+IMAGE_FSTYPES += "ext2"
+IMAGE_FSTYPES += "tar.gz"
+PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
+PREFERRED_VERSION_linux-yocto-rt = "4.1%"
+LSI_SRC = "linux-yocto"
+DBG = "yes"
+TESTING = "yes"
+DL_DIR = "/<some-shared-location>/downloads"
+SSTATE_DIR = "/<some-shared-location>/sstate-cache"
+```
+
+## Latest for 'axxiaarm'.
+
+```
+MACHINE = "axxiaarm"
+IMAGE_FSTYPES += "ext2"
+IMAGE_FSTYPES += "tar.gz"
+PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+PREFERRED_PROVIDER_virtual/kernel = "linux-yocto"
+PREFERRED_VERSION_linux-yocto = "4.1%"
+LSI_SRC = "lsi-tip"
+DL_DIR = "/tools/AGRreleases/yocto/jjacques/downloads"
+DISTRO ?= "poky"
+PACKAGE_CLASSES ?= "package_rpm"
+EXTRA_IMAGE_FEATURES = "debug-tweaks"
+USER_CLASSES ?= "buildstats image-mklibs image-prelink"
+PATCHRESOLVE = "noop"
+BB_DISKMON_DIRS = "\
+    STOPTASKS,${TMPDIR},1G,100K \
+    STOPTASKS,${DL_DIR},1G,100K \
+    STOPTASKS,${SSTATE_DIR},1G,100K \
+    STOPTASKS,/tmp,100M,100K \
+    ABORT,${TMPDIR},100M,1K \
+    ABORT,${DL_DIR},100M,1K \
+    ABORT,${SSTATE_DIR},100M,1K \
+    ABORT,/tmp,10M,1K"
+PACKAGECONFIG_append_pn-qemu-native = " sdl"
+PACKAGECONFIG_append_pn-nativesdk-qemu = " sdl"
+ASSUME_PROVIDED += "libsdl-native"
+CONF_VERSION = "1"
+```
+
+## Latest...
+
+```
+# LAYER_CONF_VERSION is increased each time build/conf/bblayers.conf
+# changes incompatibly
+LCONF_VERSION = "6"
+
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+BBLAYERS ?= " \
+  /local/kubuilds/yocto_try_latest/poky/meta \
+  /local/kubuilds/yocto_try_latest/poky/meta-yocto \
+  /local/kubuilds/yocto_try_latest/poky/meta-yocto-bsp \
+  /local/kubuilds/yocto_try_latest/poky/meta-oe/meta-oe \
+  /local/kubuilds/yocto_try_latest/poky/meta-oe/meta-networking \
+  /local/kubuilds/yocto_try_latest/poky/meta-oe/meta-python \
+  /local/kubuilds/yocto_try_latest/poky/meta-axxia \
+  "
+BBLAYERS_NON_REMOVABLE ?= " \
+  /local/kubuilds/yocto_try_latest/poky/meta \
+  /local/kubuilds/yocto_try_latest/poky/meta-yocto \
+  "
+```
+
+```
+BB_NUMBER_THREADS = "4"
+PARALLEL_MAKE = "-j 4"
+MACHINE = "axxiaarm64"
+PREFERRED_VERSION_linux-yocto = "4.1%"
+IMAGE_FSTYPES += "ext2"
+IMAGE_FSTYPES += "ext3"
+IMAGE_FSTYPES += "tar.gz"
+DL_DIR = "/tools/AGRreleases/yocto/kubuilds/downloads"
+DISTRO ?= "poky"
+PACKAGE_CLASSES ?= "package_rpm"
+EXTRA_IMAGE_FEATURES = "debug-tweaks"
+USER_CLASSES ?= "buildstats image-mklibs image-prelink"
+PATCHRESOLVE = "noop"
+BB_DISKMON_DIRS = "\
+    STOPTASKS,${TMPDIR},1G,100K \
+    STOPTASKS,${DL_DIR},1G,100K \
+    STOPTASKS,${SSTATE_DIR},1G,100K \
+    ABORT,${TMPDIR},100M,1K \
+    ABORT,${DL_DIR},100M,1K \
+    ABORT,${SSTATE_DIR},100M,1K"
+CONF_VERSION = "1"
+```
