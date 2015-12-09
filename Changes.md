@@ -1,5 +1,27 @@
 # Axxia Linux Changes
 
+# Linux 1.19/2.19 Changes
+
+* Enable the Axxia GPDMA driver in 5600 and XLF.
+* Suppport for DDR retention resets on 5600 and XLF.
+* In the FEMAC driver, call disable_irq() to synchronize with pending
+  and active interrupt threads before calling free_irq() to avoid a
+  possible dead lock.
+* Replace the use of __this_cpu_ptr() (now depricated) with
+  raw_cpu_ptr() in the Axxia 5500 gic driver.
+* Make AXXIA_NCR_RESET_CHECK a Kconfig option and define it in the
+  Axxia configurations.
+* Clean up the mapping of dickens.
+* Move the Axxia NCR driver's header file to include/linux.
+* Backport an update to the pl011 serial driver to avoid a console
+  lockup in simulation.
+
+# Linux 1.18/2.18 Changes
+
+* Add configurations with SMP disabled, and fix build problems when
+  SMP is disabled.
+* Enable the MTC and TRNG drivers for XLF.
+
 # Linux 1.17/2.17 Changes
 
 * Cleaned up the NCR driver and removed unneccesary locks.
