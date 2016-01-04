@@ -5,17 +5,19 @@ only contain the conf/* files.
 ```text
 $ cd $YOCTO
 $ source poky/oe-init-build-env <build-name>
-$ bitbake lsi-image-large
+$ bitbake axxia-image-large
 ```
 
 After the build completes, the images will be here:
 ```text
-    $YOCTO/axm5500sim/tmp/deploy/images/
+    $YOCTO/axxia/tmp/deploy/images/<MACHINE>
 
-        lsi-image-large-axm5500sim.ext2
-        u-boot-axm5500sim.bin
-        u-boot-spl-axm5500sim.bin
-        zImage
+	axxia-image-large-axxiaarm64-*.ext2
+	axxia-image-large-axxiaarm64-*.tar.gz
+	linux.fit-*
+	multi.fit-*
+	fdt.fit-*
+	*.dtb
 ```
 
 ***

@@ -48,7 +48,7 @@ following.
 $ cd $YOCTO/poky
 $ git clone https://github.com/openembedded/meta-openembedded.git
 $ cd meta-openembedded
-$ git checkout master
+$ git checkout jethro
     ```  
 
 5. Create the build directory. The name is optional and will default to 'build',

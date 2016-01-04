@@ -72,9 +72,6 @@ For even more documentation, see the following.
 * \<image type\>-\<machine name\>.ext2 (rootfs in EXT2 format)
 * \<image type\>-\<machine name\>.tar.gz (rootfs in tar+GZIP format)
 * modules-\<machine name\>.tgz (modules in tar+GZIP format)
-* zImage and zImage-\<machine name\> (Linux Kernel binary, in u-boot wrapped format)
-* u-boot.img and u-boot-\<machine name\>.img (U-Boot Img)
-* u-boot-spl.img and u-boot-spl-\<machine name\>.img (U-Boot SPL - only for ARM)
 * \<device name\>.dtb
 * FIT images, 3 types:
     * fdt.fit-\<device name\> (DTB in fit image format)
@@ -83,9 +80,11 @@ For even more documentation, see the following.
 
 # An Example
 
-To build U-Boot, Linux, the file system images, and create a script to
+To build Linux and the file system images, and create a script to
 install the tools, do the following.
 
 ```text
-$ bitbake axxia-image-small axxia-image-sim axxia-image-large -c populate_sdk
+$ bitbake axxia-image-small ; bitbake axxia-image-small -c populate_sdk
+$ bitbake axxia-image-sim ; bitbake axxia-image-sim -c populate_sdk
+$ bitbake axxia-image-large ; bitbake axxia-image-large -c populate_sdk
 ```
