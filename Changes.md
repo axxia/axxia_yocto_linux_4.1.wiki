@@ -1,5 +1,44 @@
 # Axxia Linux Changes
 
+# Linux 1.22/2.22 Changes
+
+* Enable function tracer for 5500.
+
+# Linux 1.21/2.21 Changes
+
+* Update to the latest Yocto Linux 4.1 (4.1.8 => 4.1.13).  Note that
+  since the branches had to be re-created, existing clones can't be
+  updated.  Start with a fresh clone.  If you need older versions, see
+  the overview.
+
+# Linux 1.20/2.20 Changes
+
+* Clean up compile warnings and console warnings during boot.
+* Updated the debug configurations.
+* Exclude Intel network driver support in the Axxia configurations.
+* Call disable_irq() to synchronize pending and active interrupts in
+  the FEMAC driver.
+* Enable GPDMA support for 5600 and Lionfish.
+* Replace the depricated__this_cpu_ptr() with raw_cpu_ptr() in the
+  Axxia GIC driver.
+* DDR Retention Reset support for 5600 and Lionfish.
+* Make AXXIA_NCR_RESET_CHECK and Kconfig option and define it for all
+  configurations.
+* Clean up the mapping of Dickens; be consistent and not redundant.
+* Move lsi-ncr.h to include/linux.
+* Back port an update to the AMBA-PL011 driver that resolves console
+  lockups noticed in 5600 simulation.
+* Add configurations with SMP disabled.
+* NCR driver cleanup.
+  * Only map the system controller when necessary in the NCR driver.
+  * Remove unused code.
+  * Only lock when necessary.
+* Handle KVM_VTTBR values too large to use the asm 'add' opcode.
+* Enable the MTC and TRNG drivers for Lionfish.
+* Disable LOCALVERSION_AUTO for 5500.
+* Remove big-endian configurations for 5500.
+* Updated PCIe function calls for 5500.
+
 # Linux 1.19/2.19 Changes
 
 * Enable the Axxia GPDMA driver in 5600 and XLF.
