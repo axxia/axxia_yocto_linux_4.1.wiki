@@ -204,6 +204,11 @@ $ source poky/oe-init-build-env axxia
     DBG = "yes"
     ```
 
+    * SMP options (default "yes")
+    ```    
+    SMP = "no"
+    ```
+
     * Regression testing (default "no")
     ```    
     TESTING = "yes"
@@ -215,6 +220,26 @@ DL_DIR = "/<some-shared-location>/downloads"
 SSTATE_DIR = "/<some-shared-location>/sstate-cache"
     ```
 
+    7.10. Building a 32-bit RootFS for ARMv8 based boards:
+    For ARM architecture, depending on the machine selected on step 7.2, 
+    specific Kernel and RootFS are built for specific boards:
+    * axxiaarm: 32-bit Kernel and Rootfs for 5500 board series which have
+                ARMv7 based processors (cortex-a15)
+    * axxiaarm64: 64-bit Kernel and Rootfs for 5600 board series which have
+                  ARMv8 based processors (cortex-a53 for XLF board or 
+                  cortex-a57 for X9 board).
+
+    But ARMv8 architecture support both 32-bit and 64-bit instruction sets. 
+    To build a 32-bit Kernel and RootFS for ARMv8, you will need to set the
+    following variables in local.conf:
+    ```    
+    MACHINE = "axxiaarm"   # for 32-bit 
+    CHIPSET = "X9"         # for 5600 boards (ARMv8)
+    ```    
+    If CHIPSET is not set, it will default to 5500 (ARMv7).
+
+    **NOTE**: You can boot the resulting 32-bit RootFS with the Kernel resulting
+    from an axxiaarm64 build.
 
 ## Example: append these lines to local.conf:
 ```
