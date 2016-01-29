@@ -9,19 +9,19 @@ If you just want to build Linux without Yocto.
 1. Add the tool chain to your PATH.
 2. Set CROSS\_COMPILE to the prefix of the tools added above.
 3. Set SYSROOT to the sysroot directory in the tool chain.
-4. Set ARCH to arm64.
+4. Set ARCH to arm64 for X9 or XLF or arm for 5500.
 5. Set BRANCH to either standard/axxia-dev/base,
-   standard/preempt-rt/axxia-dev/base, standard/axxia-dev/base-11.8.2.x
-   or standard/preempt-rt/axxia-dev/base-11.8.2.x.
+   standard/preempt-rt/axxia-dev/base, standard/axxia-dev/base-2.x
+   or standard/preempt-rt/axxia-dev/base-2.x.
 
-The *11.8.2.x branches implement a temporary work-around for an issue
-in simulation, this does not affect emulation.  The work-around is
+The *2.x branches implement a temporary work-around for an issue in
+simulation, this does not affect emulation.  The work-around is
 required when using multiple cores.
 
 ## Check Out the Branch
 
 ```text
-$ git clone https://github.com/lsigithub/axxia_yocto_linux_4.1.git
+$ git clone https://github.com/axxia/axxia_yocto_linux_4.1.git
 $ cd axxia_yocto_linux_4.1
 $ git checkout --track -b $BRANCH origin/$BRANCH
 ```
@@ -46,8 +46,11 @@ $ git checkout build_branch
 
 ## Configure and Build
 
+* For 5500, use arch/arm/configs/axxia_5500_defconfig.
 * For 5600, use arch/arm64/configs/axxia_x9_defconfig.
 * For Lionfish, use arch/arm64/configs/axxia_xlf_defconfig.
+
+For builds on the */preempt-rt/* branches, add _rt_ before defconfig.
 
 To configure Linux use just the config name, for example
 axxia_x9_defconfig, as a make target.  Don't include the path
@@ -60,6 +63,11 @@ $ make -j
 
 Note that in some cases, you may have to limit the number of cores used by
 adding an integre argument to -j, for example, "make -j8".
+
+To add a version string, include LOCALVERSION=<string> when
+building. Use the output of "`git describe --dirty | sed -e
+'s/axxia_linux_preempt\-rt_//' | sed -e 's/axxia_linux_//'`" to match
+the Intel builds.
 
 ## Create a Bootable Image
 
@@ -89,18 +97,24 @@ $ gzip -f -9 vmlinux.bin
 ```
 ### A Flattened Device Tree
 
-To get a list of available device trees, do the following.
+To get a list of available device trees for X9 or XLF, do the following.
 
 ```text
-ls arch/arm64/boot/dts/intel/ax*dts
+ls arch/arm64/boot/dts/intel/ax*dtb
+```
+
+For 5500,
+
+```text
+ls arch/arm/boot/dts/ax*dtb
 ```
 
 ### Linux Only
 
 * Copy the following device tree to linux.its.
 * Replace DESCRIPTION with a string, "Axxia Linux" for example.
-* Replace ARCH with arm64.
-* Replace LOAD and ENTRY with 0x80000.
+* Replace ARCH with arm64 for X9 or XLF and arm for 5500.
+* Replace LOAD and ENTRY with 0x80000 for X9 or XLF and 0x408000 for 5500.
 * Replace KERNEL with the full path to the compressed binary Linux
   kernel created above.
 * mkimage -f linux.its linux.fit
@@ -145,7 +159,7 @@ ls arch/arm64/boot/dts/intel/ax*dts
 
 * Copy the following device tree to fdt.its.
 * Replace DESCRIPTION with a string, "Axxia Linux" for example.
-* Replace ARCH with arm64.
+* Replace ARCH with arm64 for X9 or XLF and arm for 5500.
 * Replace DEVICETREE with the full path to the flattened device tree
   created above.
 * mkimage -f fdt.its fdt.fit
@@ -187,7 +201,7 @@ ls arch/arm64/boot/dts/intel/ax*dts
 
 * Copy the following device tree to multi.its.
 * Replace DESCRIPTION with a string, "Axxia Linux" for example.
-* Replace ARCH with arm64.
+* Replace ARCH with arm64 for X9 or XLF and arm for 5500.
 * Replace KERNEL with the full path to the compressed binary Linux
   kernel created above.
 * Replace DEVICETREE with the full path to the flattened device tree
