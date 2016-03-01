@@ -6,7 +6,7 @@ $ git up
 $ git checkout <latest-kernel-tag>
 $ cd $YOCTO/poky
 $ git up  # assuming you installed the git-up utility
-$ cd meta-lsi
+$ cd meta-axxia
 $ git up
 $ git checkout <latest-kernel-tag>
 $ cd $YOCYO
