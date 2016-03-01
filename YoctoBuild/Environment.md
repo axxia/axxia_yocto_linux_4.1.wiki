@@ -220,7 +220,7 @@ DL_DIR = "/<some-shared-location>/downloads"
 SSTATE_DIR = "/<some-shared-location>/sstate-cache"
     ```
 
-    7.10. Building a 32-bit RootFS for ARMv8 based boards:
+    7.10. Building a 32-bit RootFS for ARMv8 based boards (4.1 kernel only):
     For ARM architecture, depending on the machine selected on step 7.2, 
     specific Kernel and RootFS are built for specific boards:
     * axxiaarm: 32-bit Kernel and Rootfs for 5500 board series which have
@@ -240,6 +240,7 @@ SSTATE_DIR = "/<some-shared-location>/sstate-cache"
 
     **NOTE**: You can boot the resulting 32-bit RootFS with the Kernel resulting
     from an axxiaarm64 build.
+
 
 ## Example: append these lines to local.conf:
 ```
