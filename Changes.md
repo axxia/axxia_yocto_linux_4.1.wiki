@@ -1,12 +1,22 @@
 # Axxia Linux Changes
 
+# Linux 1.24/2.24 Changes
+
+* Device tree updates.
+  * Add the nemac and mdio to simulation device trees.
+  * Don't use the skeleton.dtsi device tree.
+
+# Linux 1.23/2.23 Changes
+
+* Update to the latest Yocto base, Linux 4.1.17.
+
 # Linux 1.22/2.22 Changes
 
 * Enable function tracer for 5500.
 
 # Linux 1.21/2.21 Changes
 
-* Update to the latest Yocto Linux 4.1 (4.1.8 => 4.1.13).  Note that
+* Update to the latest Yocto Linux 4.1 (4.1.8 => 4.1.15).  Note that
   since the branches had to be re-created, existing clones can't be
   updated.  Start with a fresh clone.  If you need older versions, see
   the overview.
