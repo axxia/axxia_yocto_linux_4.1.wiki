@@ -1,5 +1,25 @@
 # Axxia Linux Changes
 
+# Linux 1.27/2.27 Changes
+
+* Revert part of the FEMAC cleanup that broke networking in simulation.
+
+# Linux 1.26/2.26 Changes
+
+* Remove CONFIG_DEBUG_VM, CONFIG_DEBUG_VM_RB, and CONFIG_DEBUG_KOBJECT
+  from the debug configurations.
+* Fix a problem in the fs layer when Preempt-RT and the current DEBUG
+  options are enabled.
+* Update the FEMAC driver to match the latest changes in Linux 3.10.
+* Fix a problem with the FEMAC statistics provided to ifconfig.
+
+# Linux 1.25/2.25 Changes
+
+* Update to the latest Yocto base, Linux 4.1.18.
+* Support more than 4 GB of memory on 5600 and Lionfish.
+* Add GEMAC and Axxia mdio support to 5600 simulation.
+* Remove the temporary network interface used in 5600 simulation.
+
 # Linux 1.24/2.24 Changes
 
 * Device tree updates.
