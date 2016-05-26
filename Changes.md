@@ -1,5 +1,22 @@
 # Axxia Linux Changes
 
+# Linux 1.29/2.29 Changes
+
+* Revert the changes for ARM errata 833469 and 834769.  The work
+  around breaks booting on 5500.
+* Replace a change to the FEMAC driver made in 1.20 that got removed
+  by mistake.  The change was to call disable_irq() before free_irq().
+* Add a device tree for the Victoria development board.
+
+# Linux 1.28/2.28 Changes
+
+* Changes for ARM errata 833469 and 834769 (CCN-504).  When flushing
+  the L3 cache, switcth the state to OFF and then to FULL instead of
+  to SFONLY and then to FULL.
+* Remove unused code that was part of the Axxia EDAC driver.
+* Add a mutex to the i2c driver to make sure a new transaction does
+  not get started before the previous transaction completes.
+
 # Linux 1.27/2.27 Changes
 
 * Revert part of the FEMAC cleanup that broke networking in simulation.
