@@ -1,5 +1,20 @@
 # Axxia Linux Changes
 
+# Linux 1.32/2.32 Changes
+
+* Force the XHCI devices to allocate cachable memory for DMA.
+
+# Linux 1.31/2.31 Changes
+
+* Add USB to the Victoria device tree.
+
+# Linux 1.30/2.30 Changes
+
+* Update the SPI device tree for Victoria to include the backup flash
+  device and run at a reasonable speed.
+* Update the PCI code to detect when running on 5600 using the device
+  tree instead of the fuses -- on some parts the fuses are not burned.
+
 # Linux 1.29/2.29 Changes
 
 * Revert the changes for ARM errata 833469 and 834769.  The work
