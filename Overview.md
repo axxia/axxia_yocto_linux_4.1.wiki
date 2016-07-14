@@ -72,6 +72,14 @@ axxia_1.24/axxia_2.24/axxia_rt_1.24/axxia_rt_2.24, use
     standard/preempt-rt/axxia-dev/base_axxia_rt_1.24
     standard/preempt-rt/axxia-dev/base-2.x_axxia_rt_2.24
 
+For releases after axxia_1.24/axxia_2.24/axxia_rt_1.24/axxia_rt_2.24 through
+axxia_1.33/axxia_2.33/axxia_rt_1.33/axxia_rt_2.33, use
+
+    standard/axxia-dev/base_axxia_1.33
+    standard/axxia-dev/base-2.x_axxia_2.33
+    standard/preempt-rt/axxia-dev/base_axxia_rt_1.33
+    standard/preempt-rt/axxia-dev/base-2.x_axxia_rt_2.33
+
 After that, use
 
       standard/axxia-dev/base

@@ -1,5 +1,22 @@
 # Axxia Linux Changes
 
+# Linux 1.35/2.35 Changes
+
+* Add the NCA and PEI drivers to the default 5600 and Lionfish
+  configurations.
+
+# Linux 1.34/2.34 Changes
+
+* Remove the unused Ethernet interface in 5600 simulation device trees.
+* Update the NCR/APB2SER driver for 5600.
+* Add the ability to set up the PEI.
+* Add the i2c controllers to the Victoria device tree.
+* Rebase on the latest Yocto branches (Linux 4.1.18 -> 4.1.27).
+
+# Linux 1.33/2.33 Changes
+
+* Disable pause frames on the NEMAC.
+
 # Linux 1.32/2.32 Changes
 
 * Force the XHCI devices to allocate cachable memory for DMA.

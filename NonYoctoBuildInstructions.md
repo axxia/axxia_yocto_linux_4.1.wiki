@@ -78,16 +78,20 @@ Two things are required to boot Linux.
 
 With U-Boot as the boot loader, the above need to be put into a format
 that U-Boot understands.  The following describes using the FIT format
-(see doc/uImage.FIT/howto.txt in the U-Boot source tree).  This format
-allows the image to be verified before it is used.  It is possible to
-put more than one object in a FIT image.  The following describes
-creating three images,
+(see doc/uImage.FIT/howto.txt in the U-Boot source tree).  The device
+tree compiler (avaiable at
+https://git.kernel.org/pub/scm/utils/dtc/dtc.git) must be installed;
+it is called by mkimage.  This format allows the image to be verified
+before it is used.  It is possible to put more than one object in a
+FIT image.  The following describes creating three images,
 
 * Just the Linux kernel.
-* Just the device tree.
 * Linux and the device tree.
+* Linux, the device tree, and a root file system.
 
-The simulator only supports using separate images for Linux and the device tree.
+The simulator only supports using separate images for Linux and the
+device tree.  In this case, simply used the device tree binary (.dtb)
+created during the Linux build process.
 
 ### Create a Compressed Binary Version of Linux from vmlinux
 
@@ -113,8 +117,8 @@ ls arch/arm/boot/dts/ax*dtb
 
 * Copy the following device tree to linux.its.
 * Replace DESCRIPTION with a string, "Axxia Linux" for example.
-* Replace ARCH with arm64 for X9 or XLF and arm for 5500.
-* Replace LOAD and ENTRY with 0x80000 for X9 or XLF and 0x408000 for 5500.
+* Replace ARCH with arm64 for X9 or XLF or arm for 5500.
+* Replace LOAD and ENTRY with 0x80000 for X9 or XLF or 0x408000 for 5500.
 * Replace KERNEL with the full path to the compressed binary Linux
   kernel created above.
 * mkimage -f linux.its linux.fit
@@ -127,7 +131,7 @@ ls arch/arm/boot/dts/ax*dtb
 	#address-cells = <1>;
 
 	images {
-		kernel@1 {
+		kernel {
 			description = "Linux Kernel";
 			data = /incbin/("KERNEL");
 			type = "kernel";
@@ -136,62 +140,20 @@ ls arch/arm/boot/dts/ax*dtb
 			compression = "gzip";
 			load = <LOAD>;
 			entry = <ENTRY>;
-			hash@1 {
+			hash1 {
 				algo = "crc32";
 			};
-			hash@2 {
+			hash2 {
 				algo = "sha1";
 			};
 		};
 	};
 
 	configurations {
-		default = "conf@1";
-		conf@1 {
+		default = "conf";
+		conf {
 			description = DESCRIPTION;
-			kernel = "kernel@1";
-		};
-	};
-};
-```
-
-### Device Tree Only
-
-* Copy the following device tree to fdt.its.
-* Replace DESCRIPTION with a string, "Axxia Linux" for example.
-* Replace ARCH with arm64 for X9 or XLF and arm for 5500.
-* Replace DEVICETREE with the full path to the flattened device tree
-  created above.
-* mkimage -f fdt.its fdt.fit
-
-```text
-/dts-v1/;
-
-/ {
-	description = DESCRIPTION;
-	#address-cells = <1>;
-
-	images {
-		fdt@1 {
-			description = "Flattened Device Tree blob";
-			data = /incbin/("DEVICETREE");
-			type = "flat_dt";
-			arch = "ARCH";
-			compression = "none";
-			hash@1 {
-				algo = "crc32";
-			};
-			hash@2 {
-				algo = "sha1";
-			};
-		};
-	};
-
-	configurations {
-		default = "conf@1";
-		conf@1 {
-			description = DESCRIPTION;
-			fdt = "fdt@1";
+			kernel = "kernel";
 		};
 	};
 };
@@ -204,7 +166,75 @@ ls arch/arm/boot/dts/ax*dtb
 * Replace ARCH with arm64 for X9 or XLF and arm for 5500.
 * Replace KERNEL with the full path to the compressed binary Linux
   kernel created above.
-* Replace DEVICETREE with the full path to the flattened device tree
+* Replace DEVICETREE with the full path to the device tree binary from
+  the Linux build.
+* mkimage -f multi.its multi.fit
+
+```text
+/dts-v1/;
+
+/ {
+	description = DESCRIPTION;
+	#address-cells = <1>;
+
+	images {
+		kernel {
+			description = "Linux Kernel";
+			data = /incbin/("KERNEL");
+			type = "kernel";
+			arch = "ARCH";
+			os = "linux";
+			compression = "gzip";
+			load = <LOAD>;
+			entry = <ENTRY>;
+			hash1 {
+				algo = "crc32";
+			};
+			hash2 {
+				algo = "sha1";
+			};
+		};
+
+		fdt {
+			description = "Flattened Device Tree blob";
+			data = /incbin/("DEVICETREE");
+			type = "flat_dt";
+			arch = "ARCH";
+			compression = "none";
+			hash1 {
+				algo = "crc32";
+			};
+			hash2 {
+				algo = "sha1";
+			};
+		};
+	};
+
+	configurations {
+		default = "conf";
+		conf {
+			description = DESCRIPTION;
+			kernel = "kernel";
+			fdt = "fdt";
+		};
+	};
+};
+```
+
+### Linux, the Device Tree, and a root file system.
+
+As the root file system will reside in memory, it should be small.  To
+create the file system image, start with an ext2 image and compress it
+gzip -f -9.
+
+* Copy the following device tree to complete.its.
+* Replace DESCRIPTION with a string, "Axxia Linux" for example.
+* Replace ARCH with arm64 for X9 or XLF and arm for 5500.
+* Replace KERNEL with the full path to the compressed binary Linux
+  kernel created above.
+* Replace DEVICETREE with the full path to the device tree binary from
+  the Linux build.
+* Replace RAMDISK with the full path to the compressed disk image
   created above.
 * mkimage -f multi.its multi.fit
 
@@ -216,7 +246,7 @@ ls arch/arm/boot/dts/ax*dtb
 	#address-cells = <1>;
 
 	images {
-		kernel@1 {
+		kernel {
 			description = "Linux Kernel";
 			data = /incbin/("KERNEL");
 			type = "kernel";
@@ -225,35 +255,51 @@ ls arch/arm/boot/dts/ax*dtb
 			compression = "gzip";
 			load = <LOAD>;
 			entry = <ENTRY>;
-			hash@1 {
+			hash1 {
 				algo = "crc32";
 			};
-			hash@2 {
+			hash2 {
 				algo = "sha1";
 			};
 		};
 
-		fdt@1 {
+		fdt {
 			description = "Flattened Device Tree blob";
 			data = /incbin/("DEVICETREE");
 			type = "flat_dt";
 			arch = "ARCH";
 			compression = "none";
-			hash@1 {
+			hash1 {
 				algo = "crc32";
 			};
-			hash@2 {
+			hash2 {
+				algo = "sha1";
+			};
+		};
+
+		ramdisk {
+			description = "Ramdisk Image";
+			data = /incbin/("RAMDISK");
+			type = "ramdisk";
+			arch = "ARCH";
+			os = "linux";
+			compression = "gzip";
+			hash1 {
+				algo = "crc32";
+			};
+			hash2 {
 				algo = "sha1";
 			};
 		};
 	};
 
 	configurations {
-		default = "conf@1";
-		conf@1 {
+		default = "conf";
+		conf {
 			description = DESCRIPTION;
-			kernel = "kernel@1";
-			fdt = "fdt@1";
+			kernel = "kernel";
+			fdt = "fdt";
+			ramdisk = "ramdisk";
 		};
 	};
 };
