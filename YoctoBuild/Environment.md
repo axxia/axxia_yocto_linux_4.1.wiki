@@ -6,7 +6,7 @@ packages installed on the system you will be using for builds. This
 document describes the steps that are required to prepare your build
 host.
 
-# Instructions       
+# Instructions 
 
 Check the
 [Reference Manual](http://www.yoctoproject.org/docs/current/ref-manual/ref-manual.html#required-packages-for-the-host-development-system)
@@ -83,7 +83,6 @@ $ source poky/oe-init-build-env axxia
     $ vi conf/local.conf
     ```
 
-
     7.1. Depending on your processor, set these two options that control how much
     parallelism BitBake should use
     ```
@@ -116,7 +115,7 @@ $ source poky/oe-init-build-env axxia
 
     7.4. Select the custom bootloader as preferred:
     ```
-    PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+    PREFERRED_PROVIDER_virtual/bootloader = "u-boot-axxia"
     ```
 
     7.5. Select the KERNEL type:
@@ -146,12 +145,12 @@ $ source poky/oe-init-build-env axxia
     ```
 
     7.7. Select the KERNEL repository to use. meta-axxia is able to build the kernel
-    from 2 sources: **github** or **yocto** kernel repositories depending on LSI_SRC
+    from 2 sources: **github** or **yocto** kernel repositories depending on AXXIA_SRC
     variable from local.conf:
 
     * building the kernel from yocto (public) repositories
     ```
-    LSI_SRC = "linux-yocto"
+    AXXIA_SRC = "linux-yocto"
     ```
     Will build from Yocto (axxia) repos:  
     3.14: http://git.yoctoproject.org/git/linux-yocto-3.14  
@@ -159,14 +158,14 @@ $ source poky/oe-init-build-env axxia
 
     * building the kernel from github (requires authentication with public key)
     ```
-    LSI_SRC = "lsi-tip"
+    AXXIA_SRC = "axxia-tip"
     ```
     Will build kernel from GitHub private repos:  
-    3.14: [git@github.com:lsigithub/axxia_yocto_linux_3.14_private.git](https://github.com/lsigithub/axxia_yocto_linux_3.14_private)  
-    4.1: [git@github.com:lsigithub/axxia_yocto_linux_4.1_private.git](https://github.com/lsigithub/axxia_yocto_linux_4.1_private)
+    3.14: [git@github.com:axxia/axxia_yocto_linux_3.14_private.git](https://github.com/axxia/axxia_yocto_linux_3.14_private)
+    4.1: [git@github.com:axxia/axxia_yocto_linux_4.1_private.git](https://github.com/axxia/axxia_yocto_linux_4.1_private)
 
     7.8. Customizing the Kernel .config file  
-    **NOTE**: This options are available only with `LSI_SRC = "linux-yocto"`.
+    **NOTE**: This options are available only with `AXXIA_SRC = "linux-yocto"`.
 
     When building from github, fixed defconfigs are used instead.
 
@@ -296,10 +295,10 @@ PARALLEL_MAKE = "-j 4"
 MACHINE = "axxiaarm64"
 IMAGE_FSTYPES += "ext2"
 IMAGE_FSTYPES += "tar.gz"
-PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+PREFERRED_PROVIDER_virtual/bootloader = "u-boot-axxia"
 PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
 PREFERRED_VERSION_linux-yocto-rt = "4.1%"
-LSI_SRC = "linux-yocto"
+AXXIA_SRC = "linux-yocto"
 DBG = "yes"
 TESTING = "yes"
 DL_DIR = "/<some-shared-location>/downloads"
@@ -312,10 +311,10 @@ SSTATE_DIR = "/<some-shared-location>/sstate-cache"
 MACHINE = "axxiaarm"
 IMAGE_FSTYPES += "ext2"
 IMAGE_FSTYPES += "tar.gz"
-PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+PREFERRED_PROVIDER_virtual/bootloader = "u-boot-axxia"
 PREFERRED_PROVIDER_virtual/kernel = "linux-yocto"
 PREFERRED_VERSION_linux-yocto = "4.1%"
-LSI_SRC = "lsi-tip"
+AXXIA_SRC = "axxia-tip"
 DL_DIR = "/tools/AGRreleases/yocto/jjacques/downloads"
 DISTRO ?= "poky"
 PACKAGE_CLASSES ?= "package_rpm"
