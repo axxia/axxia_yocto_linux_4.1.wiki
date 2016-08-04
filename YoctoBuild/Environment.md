@@ -6,7 +6,7 @@ packages installed on the system you will be using for builds. This
 document describes the steps that are required to prepare your build
 host.
 
-# Instructions
+# Instructions 
 
 Check the
 [Reference Manual](http://www.yoctoproject.org/docs/current/ref-manual/ref-manual.html#required-packages-for-the-host-development-system)
@@ -115,7 +115,7 @@ $ source poky/oe-init-build-env axxia
 
     7.4. Select the custom bootloader as preferred:
     ```
-    PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+    PREFERRED_PROVIDER_virtual/bootloader = "u-boot-axxia"
     ```
 
     7.5. Select the KERNEL type:
@@ -128,7 +128,7 @@ $ source poky/oe-init-build-env axxia
     PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
     ```
 
-    7.6 Select the KERNEL version  
+    7.6. Select the KERNEL version  
     NOTE: **axxiapowerpc** is available only with linux 3.14  
     **axxiaarm64** is available only with linux 4.1  
     **axxiaarm** is available with both linux 4.1 and 3.14
@@ -145,12 +145,12 @@ $ source poky/oe-init-build-env axxia
     ```
 
     7.7. Select the KERNEL repository to use. meta-axxia is able to build the kernel
-    from 2 sources: **github** or **yocto** kernel repositories depending on LSI_SRC
+    from 2 sources: **github** or **yocto** kernel repositories depending on AXXIA_SRC
     variable from local.conf:
 
     * building the kernel from yocto (public) repositories
     ```
-    LSI_SRC = "linux-yocto"
+    AXXIA_SRC = "linux-yocto"
     ```
     Will build from Yocto (axxia) repos:  
     3.14: http://git.yoctoproject.org/git/linux-yocto-3.14  
@@ -158,14 +158,15 @@ $ source poky/oe-init-build-env axxia
 
     * building the kernel from github (requires authentication with public key)
     ```
-    LSI_SRC = "lsi-tip"
+    AXXIA_SRC = "axxia-tip"
     ```
     Will build kernel from GitHub private repos:  
-    3.14: [git@github.com:lsigithub/axxia_yocto_linux_3.14_private.git](https://github.com/lsigithub/axxia_yocto_linux_3.14_private)  
-    4.1: [git@github.com:lsigithub/axxia_yocto_linux_4.1_private.git](https://github.com/lsigithub/axxia_yocto_linux_4.1_private)
+    3.14: [git@github.com:axxia/axxia_yocto_linux_3.14_private.git](https://github.com/axxia/axxia_yocto_linux_3.14_private)
+    4.1: [git@github.com:axxia/axxia_yocto_linux_4.1_private.git](https://github.com/axxia/axxia_yocto_linux_4.1_private)
 
-    7.8 Customizing the Kernel .config file  
-    **NOTE**: This options are available only with `LSI_SRC = "linux-yocto"`.
+    7.8. Customizing the Kernel .config file  
+    **NOTE**: This options are available only with `AXXIA_SRC = "linux-yocto"`.
+
     When building from github, fixed defconfigs are used instead.
 
     When building the kernel from the Yocto repositories, the final .config is built
@@ -214,11 +215,50 @@ $ source poky/oe-init-build-env axxia
     TESTING = "yes"
     ```
 
-    7.9. Other optional settings for saving disk space and build time:
-    ```   
-DL_DIR = "/<some-shared-location>/downloads"
-SSTATE_DIR = "/<some-shared-location>/sstate-cache"
+    7.9. Choose proper fine tuning for each CHIPSET (kernel 4.1 only)
+    As long as specfic tunes are defined, user can choose the proper 
+    tune using the CHIPSET variable. Features and flags for each tune
+    are defined bellow:
+
+    - for axxiaarm:
     ```
+    CHIPSET = "5500" (DEFAULT) -> default tune: cortexa15-neon
+    ```
+    TUNE_FEATURES = "arm armv7ve vfp neon"
+
+    CFLAGS = "arm-poky-linux-gnueabi-gcc  -march=armv7ve -mfpu=neon -mfloat-abi=softfp 
+
+    ```
+    CHIPSET = "X9" -> default tune: cortexa57_32-crypto
+    ```
+    TUNE_FEATURES = "arm aarch32 neon fp-armv8 callconvention-hard crypto  cortexa57" 
+
+    CFLAGS = "arm-poky-linux-gnueabi-gcc  -mfpu=crypto-neon-fp-armv8 -mfloat-abi=hard -mcpu=cortex-a57 -mtune=cortex-a57"
+
+    ```
+    CHIPSET = "XLF" -> default tune: cortexa53_32-crypto
+    ```
+    TUNE_FEATURES = "arm aarch32 neon fp-armv8 callconvention-hard crypto  cortexa53" 
+
+    CFLAGS = "arm-poky-linux-gnueabi-gcc  -mfpu=crypto-neon-fp-armv8 -mfloat-abi=hard -mcpu=cortex-a53 -mtune=cortex-a53"
+
+    - for axxiaarm64:
+    ```
+    CHIPSET = "X9" (DEFAULT) -> default tune: cortexa57_64-crypto
+    ```
+    TUNE_FEATURES = "aarch64 crypto cortexa57" 
+
+    CFLAGS = "aarch64-poky-linux-gcc  -march=armv8-a+crypto -mcpu=cortex-a57+crypto -mtune=cortex-a57" 
+
+    ```
+    CHIPSET = "XLF" -> default tune: cortexa53_64-crypto
+    ```
+    TUNE_FEATURES = "aarch64 crypto cortexa53" 
+
+    CFLAGS = "aarch64-poky-linux-gcc  -march=armv8-a+crypto -mcpu=cortex-a53+crypto -mtune=cortex-a53"
+
+    **NOTE**: For ARMv8, AArch64 state, other availabe tunes are for BE with and without crypto (crypto enables olso floating point and advanced SIMD). See conf/machine/include/arm/arch-armv8a.inc 
+    For ARMv8, AArch32 state, default tunes include hard float, fp-armv8 floating-point, thumb and neon extensions. Crypto, thumb and BE are optional.
 
     7.10. Building a 32-bit RootFS for ARMv8 based boards (4.1 kernel only):
     For ARM architecture, depending on the machine selected on step 7.2, 
@@ -242,6 +282,12 @@ SSTATE_DIR = "/<some-shared-location>/sstate-cache"
     from an axxiaarm64 build.
 
 
+    7.11. Other optional settings for saving disk space and build time:
+    ```   
+    DL_DIR = "/<some-shared-location>/downloads"
+    SSTATE_DIR = "/<some-shared-location>/sstate-cache"
+    ```
+
 ## Example: append these lines to local.conf:
 ```
 BB_NUMBER_THREADS = "4"
@@ -249,10 +295,10 @@ PARALLEL_MAKE = "-j 4"
 MACHINE = "axxiaarm64"
 IMAGE_FSTYPES += "ext2"
 IMAGE_FSTYPES += "tar.gz"
-PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+PREFERRED_PROVIDER_virtual/bootloader = "u-boot-axxia"
 PREFERRED_PROVIDER_virtual/kernel = "linux-yocto-rt"
 PREFERRED_VERSION_linux-yocto-rt = "4.1%"
-LSI_SRC = "linux-yocto"
+AXXIA_SRC = "linux-yocto"
 DBG = "yes"
 TESTING = "yes"
 DL_DIR = "/<some-shared-location>/downloads"
@@ -265,10 +311,10 @@ SSTATE_DIR = "/<some-shared-location>/sstate-cache"
 MACHINE = "axxiaarm"
 IMAGE_FSTYPES += "ext2"
 IMAGE_FSTYPES += "tar.gz"
-PREFERRED_PROVIDER_virtual/bootloader = "u-boot-lsi"
+PREFERRED_PROVIDER_virtual/bootloader = "u-boot-axxia"
 PREFERRED_PROVIDER_virtual/kernel = "linux-yocto"
 PREFERRED_VERSION_linux-yocto = "4.1%"
-LSI_SRC = "lsi-tip"
+AXXIA_SRC = "axxia-tip"
 DL_DIR = "/tools/AGRreleases/yocto/jjacques/downloads"
 DISTRO ?= "poky"
 PACKAGE_CLASSES ?= "package_rpm"

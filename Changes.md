@@ -1,5 +1,22 @@
 # Axxia Linux Changes
 
+# Linux 1.38/2.38 Changes
+
+* Support re-configuring the PEI in Linux.
+
+# Linux 1.37/2.37 Changes
+
+* Another rebase due to Yocto changes.  A memory leak was introduced
+  by backporting a commit (see
+  44af900716206d4cae283aa74e92f4118720724a for details).
+* Add a memory initialization completion check and ECC error status
+  clearing to the MTC driver.
+* Change the GEN3 EQ control value for PEIn on 5600.
+
+# Linux 1.36/2.36 Changes
+
+* Rebase on the latest Yocto branches (Linux 4.1.27 -> 4.1.28).
+
 # Linux 1.35/2.35 Changes
 
 * Add the NCA and PEI drivers to the default 5600 and Lionfish

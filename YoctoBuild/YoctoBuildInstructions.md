@@ -1,6 +1,7 @@
-# Yocto Build Instructions for LSI Axxia Targets
+# Yocto Build Instructions for Axxia Targets
 
-The latest LSI Axxia Linux Kernel tag is lsi\_axxia\_linux_8.8.1.6.
+For general Yocto documentation, see the [Yocto
+Project](https://www.yoctoproject.org).
 
 ## Basics
 
