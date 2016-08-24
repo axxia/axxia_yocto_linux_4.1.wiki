@@ -27,8 +27,8 @@ It is assumed that a Yocto build environment has been configured per [[Yocto Bui
 
 **NOTE**
 
-1. The **dora** release of Yocto is required to build the combined initramfs and kernel image.
-2. Ensure that the meta-lsi layer has the dora-test branch checked out.
+1. The **jethro** release of Yocto is required to build the combined initramfs and kernel image.
+2. Ensure that the meta-axxia layer has the jethro branch checked out.
 
 ## InitramFS Image Type (FSIMAGE_TYPES)
 The initramfs image is a compressed cpio archive.  The cpio archive must be in the "newc" format (cpio -H newc), and the compression method must be one of gzip, lzma, xz, or lzop.  Thus, to build an initramfs image, the appropriate FSIMAGE_TYPES must be passed to bitbake.
@@ -63,9 +63,9 @@ IMAGE_FSTYPES = "cpio.gz"
 ```
 $ bitbake -R conf/initramfs.conf core-image-minimal
 ```
-Note the -R switch.  It tells bitbake to process initramfs.conf after all other configuration files (e.g. local.conf).  This allows initramfs.conf to override IMAGE_FSTYPES.  It is not necessary to create the default ext3 and tar.bz2 images when building the initramfs image.  This is also useful for reusing an existing Yocto build directory.  To build an lsi-image-large ext3 image after building the initramfs image, run bitbake without the -R.
+Note the -R switch.  It tells bitbake to process initramfs.conf after all other configuration files (e.g. local.conf).  This allows initramfs.conf to override IMAGE_FSTYPES.  It is not necessary to create the default ext3 and tar.bz2 images when building the initramfs image.  This is also useful for reusing an existing Yocto build directory.  To build an axxia-image-large ext3 image after building the initramfs image, run bitbake without the -R.
 ```
-$ bitbake lsi-image-large
+$ bitbake axxia-image-large
 ```
 The initramfs image is in tmp/deploy/images/<machine>/ when the build completes.  Note that additional processing may be required to make the compressed cpio archive into a usable boot image, depending on your bootloader.  For example, U-Boot requires that the compressed cpio archive is turned into a uimage file (this can be done with the mkimage command).
 

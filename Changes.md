@@ -1,5 +1,15 @@
 # Axxia Linux Changes
 
+# Linux 1.39/2.39 Changes
+
+* Rescan after re-initializing the PEIs.
+* Flush the TLB and ensure there is a valid TLB entry for the stack
+  and ddr_function() before initiating a DDR retention reset.
+
+# Linux 1.38/2.38 Changes
+
+* Update the PEI initialization code based on SRIO testing.
+
 # Linux 1.38/2.38 Changes
 
 * Support re-configuring the PEI in Linux.
