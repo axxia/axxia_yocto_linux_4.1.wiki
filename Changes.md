@@ -1,5 +1,16 @@
 # Axxia Linux Changes
 
+# Linux 1.40/2.40 Changes
+
+* Update the Axxia PCIe driver for 5600 and Lionfish to set the number
+  of lanes based on the device tree, and re-configure the root complex
+  after re-initializing the PEI instead of just re-establishing the
+  link.
+* Enable the MTC driver on Victoria.
+* Update the MTC driver to handle working with a 32 bit user space.
+* Clean up the MTC changes introduced in 1.37/2.37.
+* Use the SYSCON address specified in the device tree for resets.
+
 # Linux 1.39/2.39 Changes
 
 * Rescan after re-initializing the PEIs.
