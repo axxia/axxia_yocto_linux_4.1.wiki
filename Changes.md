@@ -1,5 +1,9 @@
 # Axxia Linux Changes
 
+# Linux 1.41/2.41 Changes
+
+* Add a device tree for Waco/Lionfish.
+
 # Linux 1.40/2.40 Changes
 
 * Update the Axxia PCIe driver for 5600 and Lionfish to set the number
