@@ -1,5 +1,15 @@
 # Axxia Linux Changes
 
+# Linux 1.42/2.42 Changes
+
+* SRIO support for 5600.
+* Update the NEMAC driver.
+  * Make the transfer length a multiple of 64 bytes.  The hardware
+    requires this, but will only transfer the number of bytes specified
+    in the pdu length.
+  * Add a memory barrier after updating the descriptor, but before
+    incrementing the head pointer to start the transmission.
+
 # Linux 1.41/2.41 Changes
 
 * Add a device tree for Waco/Lionfish.
