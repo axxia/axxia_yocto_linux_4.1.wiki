@@ -1,5 +1,15 @@
 # Axxia Linux Changes
 
+# Linux 1.43/2.43 Changes
+
+* Add and enable the NCR reset active check for 5600 and 6700.
+* Add the ability to control the DSP clusters on 6700.
+* Update the NEMAC driver.
+  * Add memory barriers after updating descriptors, but before
+    updating the head or tail pointer, in all cases.
+  * Change the DMA options to force ordering and disable pre-aligning.
+* Enable the TRNGs on 5600 and 6700.
+
 # Linux 1.42/2.42 Changes
 
 * SRIO support for 5600.
