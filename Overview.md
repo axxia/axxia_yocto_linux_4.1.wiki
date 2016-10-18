@@ -96,12 +96,18 @@ axxia_1.36/axxia_2.36/axxia_rt_1.36/axxia_rt_2.36, use
     standard/preempt-rt/axxia-dev/base_axxia_rt_1.36
     standard/preempt-rt/axxia-dev/base-2.x_axxia_rt_2.36
 
+For releases after axxia_1.36/axxia_2.36/axxia_rt_1.36/axxia_rt_2.36 through
+axxia_1.43/axxia_2.43/axxia_rt_1.43/axxia_rt_2.43, use
+
+    standard/axxia-dev/base_axxia_1.43
+    standard/axxia-dev/base-2.x_axxia_2.43
+    standard/preempt-rt/axxia-dev/base_axxia_rt_1.43
+    standard/preempt-rt/axxia-dev/base-2.x_axxia_rt_2.43
+
 After that, use
 
       standard/axxia-dev/base
-      standard/axxia-dev/base-2.x
       standard/preempt-rt/axxia-dev/base
-      standard/preempt-rt/axxia-dev/base-2.x
 
 ## Versions
 
@@ -111,7 +117,8 @@ work-around is necessary to allow running multiple cores in
 simulation.  Use the standard/axxia-dev/base-2.x branch or the
 standard/preempt-rt/axxia-dev/base-2.x branch.  Version numbers (the
 last value) on the 2.x branch match version numbers on the primary, or
-1.x, branches.
+1.x, branches.  Note that this only applies up to version 1.44.  From
+that point on, use 1.x for simulation as well as hardware.
 
 Yocto does not allow tags.  That being the case, here is how to git
 particular versions of the Yocto kernel (from the Yocto repository, or
