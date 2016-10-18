@@ -1,5 +1,10 @@
 # Axxia Linux Changes
 
+# Linux 1.44/2.44 Changes
+
+* Rebase on the latest Yocto (4.1.28 => 4.1.33).
+* Enable PEI initialization and PCI on 6700.
+
 # Linux 1.43/2.43 Changes
 
 * Add and enable the NCR reset active check for 5600 and 6700.
