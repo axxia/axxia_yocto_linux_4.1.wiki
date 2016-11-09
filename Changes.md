@@ -1,6 +1,30 @@
 # Axxia Linux Changes
 
-# Linux 1.44/2.44 Changes
+# Linux 1.46 Changes
+
+* DDR Retention
+  * Correct the reset address in the device tree.
+  * Add a platform hook for reboots.
+* Update the NEMAC driver to not sleep in get_stats().
+* Connect the SPI interfaces to the peripheral clock (5600 and 6700).
+* Support kexec.  There are a number of commits for kexec on
+  arch/arm64 that are backported for this.
+* Add a driver to 5600 and 6700 for OEM function calls to the secure
+  monitor.  This driver handles DSP cluster control on 6700 as an OEM
+  call.
+* Correct the I2C clock names in the 5600 device tree.
+
+# Linux 1.45 Changes
+
+* Update the TRNG driver to handle bases correctly.
+* Update the clock defninitions for 5600 and 6700.  The boot loader
+  will update the frequency of the peripheral clock in the device
+  tree.
+* Remove bring up code and clean up the baud rate calculation in the
+  uart driver.
+* Update the device trees for RapidIO.
+
+# Linux 1.44 Changes
 
 * Rebase on the latest Yocto (4.1.28 => 4.1.33).
 * Enable PEI initialization and PCI on 6700.
