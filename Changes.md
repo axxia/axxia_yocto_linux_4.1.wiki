@@ -1,5 +1,16 @@
 # Axxia Linux Changes
 
+# Linux 1.48 Changes
+
+* Revert the PEIn configuration updates.  The changes cause a boot
+  failure in some cases.
+
+# Linux 1.47 Changes
+
+* Enable the PMU.
+* Update the USB work arounds for 5600 and 6700.
+* Update PEI0, PEI1, and PEI2 configuration.
+
 # Linux 1.46 Changes
 
 * DDR Retention
