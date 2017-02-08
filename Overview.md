@@ -12,17 +12,13 @@ Those branches are
 * standard/base
 * standard/preemp-rt
 * standard/axxia/base
-* standard/axxia/preempt-rt
+* standard/preempt-rt/axxia/base
 
 The following local development branches contain commits that have not
 yet been accepted by the Yocto project.
 
 * standard/axxia-dev/base
-* standard/axxia-dev/preempt-rt
-
-Note that the Yocto branch name for the Preempt-RT branch has changed
-from standard/preempt-rt/base to standard/preempt-rt.  This makes it
-impossible to keep our previous branch names.
+* standard/preempt-rt/axxia-dev/base
 
 Occasionally, some of the branches get renamed or recreated to clean
 up the commit history.  This makes it impossible to update clones.
