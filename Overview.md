@@ -100,6 +100,12 @@ axxia_1.43/axxia_2.43/axxia_rt_1.43/axxia_rt_2.43, use
     standard/preempt-rt/axxia-dev/base_axxia_rt_1.43
     standard/preempt-rt/axxia-dev/base-2.x_axxia_rt_2.43
 
+For releases after axxia_1.43/axxia_rt_1.43 through axxia_1.49/axxia_rt_1.49,
+use
+
+    standard/axxia-dev/base_axxia_1.49
+    standard/preempt-rt/axxia-dev/base_axxia_rt_1.49
+
 After that, use
 
       standard/axxia-dev/base

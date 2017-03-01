@@ -1,5 +1,23 @@
 # Axxia Linux Changes
 
+# Linux 1.51 Changes
+
+* Update configuration files to add container support.
+* Support the updated PCIe/sRIO coefficients.
+
+# Linux 1.50 Changes
+
+* Fix for a rcu_sched self-detected stall on CPU.
+* Fix pointer handling errors in the Axxia RNG driver.
+* Specify the correct interrupts for the GPIO lines.
+* Add CM support to the 5600 EDAC driver.
+* Rebase on the lastest Yocto (4.1.33 => 4.1.37).
+* Resolve build issues with the VMFS driver after the rebase.
+
+# Linux 1.49 Changes
+
+* Adds ARM64 EDAC support and updates the Axxia EDAC driver for 5600.
+
 # Linux 1.48 Changes
 
 * Revert the PEIn configuration updates.  The changes cause a boot
