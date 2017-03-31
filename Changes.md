@@ -1,5 +1,22 @@
 # Axxia Linux Changes
 
+# Linux 1.54 Changes
+
+* Configuration updates.
+* Fix problems with the PEI/PCIe/sRIO setup discovered during testing.
+* Add EDAC support for L1/L2 cache.
+* Update the address used for APB2SER E12 (SerDes) access on 6700.
+
+# Linux 1.53 Changes
+
+* Remove debug prints introduced along with the MDIO updates.
+* Update the preemptible configurations to work with the MDIO updates.
+
+# Linux 1.52 Changes
+
+* An enhanced update for generalized PEIn setup.
+* Update the MDIO access code to support the additional bus on 6700.
+
 # Linux 1.51 Changes
 
 * Update configuration files to add container support.
