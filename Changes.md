@@ -1,5 +1,14 @@
 # Axxia Linux Changes
 
+# Linux 1.56 Changes
+
+* Indicate when a USB over current condition exists.
+
+# Linux 1.55 Changes
+
+* Rebased from 4.1.37 to 4.1.38.
+* Support Axxia 3000 (PowerPC).
+
 # Linux 1.54 Changes
 
 * Configuration updates.
