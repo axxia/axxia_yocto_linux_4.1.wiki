@@ -1,5 +1,25 @@
 # Axxia Linux Changes
 
+# Linux 1.59 Changes
+
+* Update PEI coefficient setting.  Match the device tree's ordering
+  of serdes and then lane instead of simply ordering by lane.
+
+# Linux 1.58 Changes
+
+* Update the PEI setup code so the optional coefficients get written.
+* Edac support for L3.
+* Create a custom driver for Axxia GPIO as the interrupt structure is
+  different.
+* Fix some build/boot problems on Axxia PowerPC platforms.
+
+# Linux 1.57 Changes
+
+* Update the NCR driver to handle indirect accesses correctly and
+  include support for the 0x153 node on 5500.
+* Update PEI setup code to match the latest changes in the boot loader
+  and fix incorrect logic.
+
 # Linux 1.56 Changes
 
 * Indicate when a USB over current condition exists.
