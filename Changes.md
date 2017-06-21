@@ -1,5 +1,26 @@
 # Axxia Linux Changes
 
+# Linux 1.60 Changes
+
+* Rebase from 4.1.38 to 4.1.39.
+* Support undocumented PEI configurations.
+* Add support for MSI interruts on 5600 and 6700.
+* Include a fault handler that allows system errors caused by
+  accessing non-existent sRIO registers to be masked.
+* Updates for PowerPC including the following.
+  * Fix build failures when CONFIG_SMP is not set.
+  * Fix an error in acp_clk_release, which caused a kernel hang.
+  * Address IBM PPC476 Erratum 47
+  * Address IBM PPC476 Parity Errors
+  * Address IBM PPC476 Erratum 48
+* Enable CGROUPS and FHANDLE as required by systemd.
+* If the secure monitor changes required by EDAC L3 support are not
+  available, disable it.
+* EDAC changes.
+  * Remove irq_default_primary_handler use in kernel API for SM and CM.
+  * Fix memory leaks.
+  * Add private work queues for events and alerts.
+
 # Linux 1.59 Changes
 
 * Update PEI coefficient setting.  Match the device tree's ordering
