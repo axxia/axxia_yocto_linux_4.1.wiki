@@ -118,6 +118,11 @@ use
     standard/axxia-dev/base_axxia_1.59
     standard/preempt-rt/axxia-dev/base_axxia_rt_1.59
 
+For release axxia_1.60/axxia_rt_1.60, use
+
+    standard/axxia-dev/base_axxia_1.60
+    standard/preempt-rt/axxia-dev/base_axxia_rt_1.60
+
 After that, use
 
       standard/axxia-dev/base
