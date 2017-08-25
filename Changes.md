@@ -1,5 +1,9 @@
 # Axxia Linux Changes
 
+# Linux 1.64 Changes
+
+* Multiple MSI interrupts and MSI-X on 5600 and 6700.
+
 # Linux 1.63 Changes
 
 * Update USB to use the original reset sequence instead of asserting
