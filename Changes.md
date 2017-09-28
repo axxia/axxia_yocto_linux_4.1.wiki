@@ -1,5 +1,11 @@
 # Axxia Linux Changes
 
+# Linux 1.65 Changes
+
+* Enable EDAC CMEM support when CMEM gets initialized.
+* Reduce the PCIe LOS work around timeout to 1 second.
+* Update the debug configuration for 5600.
+
 # Linux 1.64 Changes
 
 * Multiple MSI interrupts and MSI-X on 5600 and 6700.
