@@ -1,5 +1,27 @@
 # Axxia Linux Changes
 
+# Linux 1.68 Changes
+
+* EDAC updates.
+	* Change the default log settings -- disable console output.
+	* Update configuration.
+	* Support 6700.
+* Support additional serial flash devices.
+
+# Linux 1.67 Changes
+
+* Fix retention reset issue -- don't overwrite the entire pfuse
+  register.
+
+# Linux 1.66 Changes
+
+* EDAC Update.
+  * Add CMEM debug feature.
+  * Handle fatal errors first.
+  * Add traces for L1/L2 debugging (/sys/kernel/debug/tracing/events/edac).
+  * Limit console output.
+  * Various fixes.
+
 # Linux 1.65 Changes
 
 * Enable EDAC CMEM support when CMEM gets initialized.
