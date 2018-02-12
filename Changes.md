@@ -1,5 +1,17 @@
 # Axxia Linux Changes
 
+# Linux 1.70 Changes
+
+* Rebase from 4.1.45 to 4.1.49.
+* Include the configuration options needed to work well with systemd.
+
+# Linux 1.69 Changes
+
+* Rebase from 4.1.42 to 4.1.45.
+* Cleanup from code reviews and fix compiler warnings.
+* Update the PCI LOS work around to make sure the configuration gets
+  put back to normal when the speed changes from gen1 to gen2/gen3.
+
 # Linux 1.68 Changes
 
 * EDAC updates.
