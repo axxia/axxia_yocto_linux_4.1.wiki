@@ -1,5 +1,18 @@
 # Axxia Linux Changes
 
+# Linux 1.71 Changes
+
+* Use level sensitive interrupts in the MSI interrupt handling code.
+* Extend EDAC CMEM/SMEM debug config for 5600 and 6700.
+* EDAC updates
+  * CMEM/SMEM driver trace capabilities added
+  * CMEM/SMEM cpu0 affinity used
+  * SMEM code maintainability improved
+  * CMEM multiple ca parity error event added
+  * CMEM mpr dump on signal bit [21]
+  * CMEM clear mr5 ca parity error flag added
+  * CMEM irq storm fix
+
 # Linux 1.70 Changes
 
 * Rebase from 4.1.45 to 4.1.49.
