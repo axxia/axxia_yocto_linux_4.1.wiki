@@ -1,5 +1,13 @@
 # Axxia Linux Changes
 
+# Linux 1.72 Changes
+
+* Update to MSI/MSIx interrupt support.  As only one is supported at a
+  time, select which one is supported based on the first interrupt
+  allocation.
+* Fix a bug in the EDAC driver.  Don't set interrupt thread affinity
+  when interrupts are not in use.
+
 # Linux 1.71 Changes
 
 * Use level sensitive interrupts in the MSI interrupt handling code.
