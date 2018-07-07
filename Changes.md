@@ -1,5 +1,14 @@
 # Axxia Linux Changes
 
+# Linux 1.74 Changes
+
+* EDAC fix for interrupt storm issue from the SMEM controller.
+
+# Linux 1.73 Changes
+
+* Allow non-secure access to the CCN registers.  This is required, for
+  example, to implement some work arounds.
+
 # Linux 1.72 Changes
 
 * Update to MSI/MSIx interrupt support.  As only one is supported at a
