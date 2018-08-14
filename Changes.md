@@ -1,5 +1,15 @@
 # Axxia Linux Changes
 
+# Linux 1.76 Changes
+
+* Fix compile warnings introduced by the rebase in 1.75.
+* EDAC update to allow polling of correctable errors.
+* Fix allocation error in axxia-oem.
+
+# Linux 1.75 Changes
+
+* Rebase from 4.1.49 to 4.1.52.
+
 # Linux 1.74 Changes
 
 * EDAC fix for interrupt storm issue from the SMEM controller.

@@ -140,6 +140,12 @@ For release axxia_1.69/axxia_rt_1.69, use
     standard/axxia-dev/base_axxia_1.69
     standard/preempt-rt/axxia-dev/base_axxia_rt_1.69
 
+For releases after axxia_1.69/axxia_rt_1.69 through axxia_1.74/axxia_rt_1.74,
+use
+
+    standard/axxia-dev/base_axxia_1.74
+    standard/preempt-rt/axxia-dev/base_axxia_rt_1.74
+
 After that, use
 
       standard/axxia-dev/base
