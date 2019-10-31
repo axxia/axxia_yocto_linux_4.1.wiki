@@ -1,5 +1,18 @@
 # Axxia Linux Changes
 
+# Linux 1.78 Changes
+
+* Update OEM handling.  This adds a work-around for CCN register
+  access when using older versions of U-Boot.
+* Minor fixes for static code check warnings.
+
+# Linux 1.77 Changes
+
+* Updates to the OEM driver.
+  * Fix a memory leak.
+  * Use the new SMC call interface.
+* Update SKB allocation handling in the femac and nemac drivers.
+
 # Linux 1.76 Changes
 
 * Fix compile warnings introduced by the rebase in 1.75.
