@@ -1,5 +1,16 @@
 # Axxia Linux Changes
 
+# Linux 1.80 Changes
+
+* Add a lock to the MDIO bus for 5600 and 6700.
+* Code cleanup.
+
+# Linux 1.79 Changes
+
+* Revert the preemptible branch back to Linux 4.1.49.  Something in
+  the Preempt-RT update from Yocto breaks the Linux iomem resource
+  which the srio driver uses.
+
 # Linux 1.78 Changes
 
 * Update OEM handling.  This adds a work-around for CCN register

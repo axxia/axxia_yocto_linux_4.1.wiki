@@ -146,6 +146,16 @@ use
     standard/axxia-dev/base_axxia_1.74
     standard/preempt-rt/axxia-dev/base_axxia_rt_1.74
 
+For releases after axxia_rt_1.74 through axxia_rt_1.78, use
+
+    standard/preempt-rt/axxia-dev/base_axxia_rt_1.78
+
+NOTE: Only the preempt-rt branch changes in a non-fastforwardable way
+from 1.78 to 1.79.  After 1.78, the standard/preempt-rt/axxia-dev/base
+branch reverts to the previous version of Linux (4.1.49).  This is
+necessary because something in the Preempt-RT update from Yocto breaks
+the iomem resource that the srio driver uses.
+
 After that, use
 
       standard/axxia-dev/base
