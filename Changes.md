@@ -1,5 +1,15 @@
 # Axxia Linux Changes
 
+# Linux 1.82 Changes
+
+* In addition to resetting the FEMAC when a PDU overflow is detected,
+  reset the PHY as well.
+
+# Linux 1.81 Changes
+
+* Disable the RTC_HCTOSYS subsystem.
+* Reset the FEMAC when a PDU overflow is detected.
+
 # Linux 1.80 Changes
 
 * Add a lock to the MDIO bus for 5600 and 6700.
